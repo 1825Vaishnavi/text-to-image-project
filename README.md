@@ -27,8 +27,12 @@ IE7615 Generative AI course project. We generate images from natural language ca
 | Text embeddings | CLIP ViT B/32 (`openai/clip-vit-base-patch32`) |
 | Text conditioning (Milestone 2) | CLIP ViT-L/14 text encoder built into Stable Diffusion v1.5 |
 | Image to text scoring (Milestone 2) | CLIP ViT B/32 (`openai/clip-vit-base-patch32`) |
+| Model comparison (Milestone 3) | Stable Diffusion v1.4 (`CompVis/stable-diffusion-v1-4`) and Stable Diffusion XL base 1.0 (`stabilityai/stable-diffusion-xl-base-1.0`, with the `madebyollin/sdxl-vae-fp16-fix` decoder) |
+| Evaluation metrics (Milestone 3) | FID, KID and Inception Score (torchmetrics, Inception v3 features) and CLIP score (CLIP ViT B/32) |
 
 **Environment:** PyTorch, Diffusers, Transformers and Accelerate on Google Colab with a Tesla T4 GPU.
+
+**Milestone 3 environment:** the final evaluation ran on an NVIDIA RTX 5090 (32 GB) on Vast.ai, with PyTorch 2.14.1 and CUDA 13.2.
 
 ## Milestone 1 Results
 
@@ -78,6 +82,53 @@ Main findings:
 | [metrics.png](outputs/milestone2/metrics.png) | CLIP score vs guidance, by sampler and by number of steps |
 | [experiment_log.csv](outputs/milestone2/experiment_log.csv) | One row per generated image with its settings, time and CLIP score |
 
+## Milestone 3 Results
+
+Notebook: `notebooks/IE7615_Milestone3_Evaluation.ipynb`. Outputs: `outputs/milestone3/`.
+
+* Evaluated our pipeline with FID, KID, Inception Score and CLIP score against real Flickr30k photos, using the first 500 cleaned captions as prompts and their photos as the real images
+* Compared 10 configurations: the Milestone 1 and 2 baseline, the tuned setting from Milestone 2, five guidance scales (3, 5, 7.5, 10, 12), the penultimate CLIP layer (clip skip), a negative prompt, SD v1.4 and SDXL
+* Generated 3,000 images in total, with the same seed for each prompt in every configuration, so differences come from the settings alone
+* Measured a noise floor (FID and KID between two separate sets of 500 real photos) to see which differences are real. At 100 images the noise floor was FID 230.7, too high for FID to separate configurations, so the key configurations were evaluated on all 500 prompts, where the noise floor drops to 107.7
+
+Key configurations, 500 prompts:
+
+| Config | FID (lower is better) | KID x1000 (lower is better) | Inception Score | CLIP score (higher is better) | Seconds per image (RTX 5090) |
+| --- | --- | --- | --- | --- | --- |
+| Real vs real noise floor | 107.70 | 0.02 | 16.83 | | |
+| SD v1.5, CFG 3 | 110.53 | 3.32 | 15.50 | 31.98 | 0.38 |
+| SD v1.5 baseline (PNDM, 30 steps, CFG 7.5) | 112.71 | 7.01 | 16.82 | 33.14 | 0.51 |
+| SD v1.5 tuned (DPM++, 20 steps, CFG 7.5) | 113.53 | 9.31 | 16.88 | 33.15 | 0.38 |
+| SD v1.5, CFG 10 | 115.60 | 10.87 | 15.67 | 33.28 | 0.38 |
+| SDXL (DPM++, 25 steps, CFG 7.5) | 115.41 | 10.14 | 17.69 | 34.20 | 2.69 |
+
+All 10 configurations on the first 100 prompts are in [table1_results_n100.csv](outputs/milestone3/table1_results_n100.csv).
+
+Main findings:
+
+* **Guidance trades prompt alignment against realism.** Raising the guidance scale from 3 to 10 raised the CLIP score from 31.98 to 33.28, while FID rose from 110.53 to 115.60 and KID from 3.32 to 10.87. FID and KID agree on the order.
+* **The tuned setting from Milestone 2 is a speed win, not a quality win.** It matches the baseline's CLIP score (33.15 vs 33.14) and is about 25% faster, but the baseline is slightly more realistic.
+* **SDXL follows prompts best and looks better,** with the highest CLIP score (34.20) and Inception Score (17.69), and more natural faces, poses and lighting. But its FID and KID are no better than SD v1.5, because it often renders captions as illustrations, vintage sepia photos or poster art, while Flickr30k contains casual photos. It is also about 7 times slower.
+* **Clip skip, a generic negative prompt and SD v1.4 did not help.** Clip skip and the negative prompt lowered the CLIP score (32.21 vs 33.32) and raised KID. SD v1.4 and v1.5 performed about the same.
+* **FID needs enough images.** With 100 images FID could not separate any configuration from the noise floor, while KID stayed reliable. With 500 images FID became meaningful.
+* **Best setting overall:** SD v1.5 with DPM++, 20 steps and CFG 7.5 to 10 for speed and balance, and SDXL for the best prompt alignment and visual quality.
+
+| Output | Contents |
+| --- | --- |
+| [table1_results_n100.csv](outputs/milestone3/table1_results_n100.csv) | All 10 configurations on the first 100 prompts |
+| [table1b_results_n500.csv](outputs/milestone3/table1b_results_n500.csv) | Key configurations and SDXL on all 500 prompts |
+| [table2_qualitative.csv](outputs/milestone3/table2_qualitative.csv) | Template for the qualitative prompt vs image check (filled in inside the notebook) |
+| [per_image_clip_scores.csv](outputs/milestone3/per_image_clip_scores.csv) | CLIP score for every generated and real image |
+| [plot_metrics_n100.png](outputs/milestone3/plot_metrics_n100.png), [plot_metrics_n500.png](outputs/milestone3/plot_metrics_n500.png) | FID, KID, Inception Score and CLIP score for every configuration, with the noise floor |
+| [plot_guidance_sensitivity.png](outputs/milestone3/plot_guidance_sensitivity.png), [plot_cfg_tradeoff.png](outputs/milestone3/plot_cfg_tradeoff.png) | Guidance scale sensitivity and the alignment vs realism trade-off |
+| [plot_embedding_negprompt_model.png](outputs/milestone3/plot_embedding_negprompt_model.png) | Clip skip, negative prompt and model comparison |
+| [plot_clip_distribution.png](outputs/milestone3/plot_clip_distribution.png) | Distribution of CLIP scores per configuration |
+| [qualitative_comparison.png](outputs/milestone3/qualitative_comparison.png) | Four prompts across the real photo and all 10 configurations |
+| [best_worst_alignment_sd15_tuned.png](outputs/milestone3/best_worst_alignment_sd15_tuned.png), [best_worst_alignment_sdxl.png](outputs/milestone3/best_worst_alignment_sdxl.png) | Best and worst aligned images for tuned SD v1.5 and SDXL |
+| [gallery/](outputs/milestone3/gallery) | The first 20 prompts generated by SDXL (`sdxl/`) and tuned SD v1.5 (`sd15_tuned/`), for side by side comparison |
+| [eval_set.csv](outputs/milestone3/eval_set.csv), [ref_set.csv](outputs/milestone3/ref_set.csv) | The 500 evaluation captions and the 500 reference photos used for the noise floor |
+| [timing.json](outputs/milestone3/timing.json) | Seconds per image for each configuration |
+
 ## Repository Structure
 
 ```
@@ -107,6 +158,28 @@ text-to-image-project/
         └── experiment_log.csv
 ```
 
+Added in Milestone 3:
+
+```
+text-to-image-project/
+├── notebooks/
+│   └── IE7615_Milestone3_Evaluation.ipynb   # Milestone 3 evaluation and draft report
+└── outputs/
+    └── milestone3/
+        ├── gallery/
+        │   ├── sdxl/                        # 20 SDXL images
+        │   └── sd15_tuned/                  # the same 20 prompts with tuned SD v1.5
+        ├── table1_results_n100.csv, table1b_results_n500.csv, table2_qualitative.csv
+        ├── results_table_n100.csv, results_table_n500.csv, per_image_clip_scores.csv
+        ├── plot_metrics_n100.png, plot_metrics_n500.png
+        ├── plot_guidance_sensitivity.png, plot_cfg_tradeoff.png
+        ├── plot_embedding_negprompt_model.png, plot_clip_distribution.png
+        ├── qualitative_comparison.png
+        ├── best_worst_alignment_sd15_tuned.png, best_worst_alignment_sdxl.png
+        ├── eval_set.csv, ref_set.csv
+        └── timing.json
+```
+
 ## How to Run
 
 1. Open `notebooks/IE7615_Text_to_Image_Project.ipynb` in Google Colab.
@@ -119,9 +192,14 @@ text-to-image-project/
 2. Open `notebooks/IE7615_Milestone2.ipynb` in Google Colab and select a T4 GPU.
 3. Run all cells. The full run generates about 210 images in roughly 20 to 25 minutes and saves everything to `My Drive/IE7615_Project/milestone2_outputs/`.
 
+**Milestone 3**
+
+1. Open `notebooks/IE7615_Milestone3_Evaluation.ipynb` on a GPU with at least 24 GB of memory. We used an NVIDIA RTX 5090 on Vast.ai; SDXL at 500 prompts is too slow for a Colab T4.
+2. Run the install cell, restart the kernel, then run all cells. The notebook builds its own evaluation set from Flickr30k, so it does not need any files from earlier milestones.
+3. The full run generates 3,000 images in about 1 hour on an RTX 5090. Results are saved to `IE7615_Project/milestone3_eval/` (in Google Drive on Colab, or a local folder elsewhere), and the last cell zips the tables and plots for download.
+
 ## Next Steps
 
-* Compare generated images with real Flickr30k images
 * Explore fine tuning on our 2,000 pair subset
-* Compute FID and Inception Score for the generated images (Milestone 3)
-* Test the best settings as one combination (DPM++, 20 steps, CFG 7.5 to 10), since guidance was only tested with PNDM
+* Test SDXL with a negative prompt against illustration styles, to keep it photographic and see whether its FID improves
+* Curate the final results gallery, write the final report and prepare the presentation and live demo (Milestone 4)
