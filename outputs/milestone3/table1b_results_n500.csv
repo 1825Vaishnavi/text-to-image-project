@@ -1,0 +1,8 @@
+config,model,scheduler,steps,cfg,clip_skip,negative,FID,KID_x1000,KID_std,IS,IS_std,CLIP,CLIP_std,sec_per_image
+real_images,,,,,,,,,,16.16,1.14,32.43,3.41,
+real_reference,,,,,,,107.7,0.02,2.54,16.83,1.75,,,
+sd15_baseline,sd15,PNDM,30,7.5,,False,112.71,7.01,3.66,16.82,2.5,33.14,2.94,0.51
+sd15_tuned,sd15,DPM++,20,7.5,,False,113.53,9.31,4.29,16.88,2.79,33.15,3.05,0.38
+sd15_cfg3,sd15,DPM++,20,3.0,,False,110.53,3.32,2.6,15.5,1.36,31.98,3.01,0.38
+sd15_cfg10,sd15,DPM++,20,10.0,,False,115.6,10.87,4.02,15.67,2.1,33.28,2.95,0.38
+sdxl,sdxl,DPM++,25,7.5,,False,115.41,10.14,3.4,17.69,2.66,34.2,3.07,2.69

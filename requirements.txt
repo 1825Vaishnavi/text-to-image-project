@@ -1,1 +1,11 @@
-
+torch
+diffusers
+transformers
+accelerate
+datasets
+torchmetrics[image]
+torch-fidelity
+pandas
+matplotlib
+pillow
+gradio
