@@ -1,0 +1,73 @@
+model,prompt_id,category,prompt,seed,clip,seconds,file
+sd15,0,simple scene,a golden retriever puppy sitting on a red couch,42,39.06,3.3,sd15_p00_s42.png
+sd15,0,simple scene,a golden retriever puppy sitting on a red couch,7,34.45,3.3,sd15_p00_s7.png
+sd15,0,simple scene,a golden retriever puppy sitting on a red couch,123,38.77,3.3,sd15_p00_s123.png
+sdxl,0,simple scene,a golden retriever puppy sitting on a red couch,42,37.26,23.9,sdxl_p00_s42.png
+sdxl,0,simple scene,a golden retriever puppy sitting on a red couch,7,36.06,22.9,sdxl_p00_s7.png
+sdxl,0,simple scene,a golden retriever puppy sitting on a red couch,123,37.27,22.0,sdxl_p00_s123.png
+sd15,1,objects,a cup of coffee on a wooden table next to an open book,42,27.84,3.3,sd15_p01_s42.png
+sd15,1,objects,a cup of coffee on a wooden table next to an open book,7,29.1,3.3,sd15_p01_s7.png
+sd15,1,objects,a cup of coffee on a wooden table next to an open book,123,29.39,3.3,sd15_p01_s123.png
+sdxl,1,objects,a cup of coffee on a wooden table next to an open book,42,31.75,22.7,sdxl_p01_s42.png
+sdxl,1,objects,a cup of coffee on a wooden table next to an open book,7,29.97,23.0,sdxl_p01_s7.png
+sdxl,1,objects,a cup of coffee on a wooden table next to an open book,123,30.98,22.7,sdxl_p01_s123.png
+sd15,2,people and action,an old man feeding pigeons in a city park,42,29.02,3.3,sd15_p02_s42.png
+sd15,2,people and action,an old man feeding pigeons in a city park,7,34.33,3.3,sd15_p02_s7.png
+sd15,2,people and action,an old man feeding pigeons in a city park,123,35.96,3.3,sd15_p02_s123.png
+sdxl,2,people and action,an old man feeding pigeons in a city park,42,35.46,22.5,sdxl_p02_s42.png
+sdxl,2,people and action,an old man feeding pigeons in a city park,7,36.32,22.8,sdxl_p02_s7.png
+sdxl,2,people and action,an old man feeding pigeons in a city park,123,35.6,22.7,sdxl_p02_s123.png
+sd15,3,lighting,a yellow taxi driving through a rainy street at night,42,36.08,3.3,sd15_p03_s42.png
+sd15,3,lighting,a yellow taxi driving through a rainy street at night,7,37.28,3.3,sd15_p03_s7.png
+sd15,3,lighting,a yellow taxi driving through a rainy street at night,123,38.43,3.3,sd15_p03_s123.png
+sdxl,3,lighting,a yellow taxi driving through a rainy street at night,42,38.01,22.7,sdxl_p03_s42.png
+sdxl,3,lighting,a yellow taxi driving through a rainy street at night,7,38.46,22.7,sdxl_p03_s7.png
+sdxl,3,lighting,a yellow taxi driving through a rainy street at night,123,36.91,22.7,sdxl_p03_s123.png
+sd15,4,counting,three apples on a white plate,42,30.54,3.3,sd15_p04_s42.png
+sd15,4,counting,three apples on a white plate,7,29.76,3.3,sd15_p04_s7.png
+sd15,4,counting,three apples on a white plate,123,31.8,3.3,sd15_p04_s123.png
+sdxl,4,counting,three apples on a white plate,42,32.97,22.7,sdxl_p04_s42.png
+sdxl,4,counting,three apples on a white plate,7,33.05,22.7,sdxl_p04_s7.png
+sdxl,4,counting,three apples on a white plate,123,33.05,22.7,sdxl_p04_s123.png
+sd15,5,attributes,a cat wearing a tiny blue hat,42,33.43,3.3,sd15_p05_s42.png
+sd15,5,attributes,a cat wearing a tiny blue hat,7,36.56,3.3,sd15_p05_s7.png
+sd15,5,attributes,a cat wearing a tiny blue hat,123,33.36,3.3,sd15_p05_s123.png
+sdxl,5,attributes,a cat wearing a tiny blue hat,42,32.59,22.6,sdxl_p05_s42.png
+sdxl,5,attributes,a cat wearing a tiny blue hat,7,32.43,22.5,sdxl_p05_s7.png
+sdxl,5,attributes,a cat wearing a tiny blue hat,123,36.06,22.5,sdxl_p05_s123.png
+sd15,6,action,a child flying a kite on a beach,42,33.27,3.3,sd15_p06_s42.png
+sd15,6,action,a child flying a kite on a beach,7,32.86,3.3,sd15_p06_s7.png
+sd15,6,action,a child flying a kite on a beach,123,37.01,3.3,sd15_p06_s123.png
+sdxl,6,action,a child flying a kite on a beach,42,35.98,22.6,sdxl_p06_s42.png
+sdxl,6,action,a child flying a kite on a beach,7,35.21,22.6,sdxl_p06_s7.png
+sdxl,6,action,a child flying a kite on a beach,123,35.42,22.6,sdxl_p06_s123.png
+sd15,7,action,a woman riding a bicycle past a flower shop,42,35.88,3.3,sd15_p07_s42.png
+sd15,7,action,a woman riding a bicycle past a flower shop,7,37.7,3.3,sd15_p07_s7.png
+sd15,7,action,a woman riding a bicycle past a flower shop,123,34.71,3.3,sd15_p07_s123.png
+sdxl,7,action,a woman riding a bicycle past a flower shop,42,35.51,22.7,sdxl_p07_s42.png
+sdxl,7,action,a woman riding a bicycle past a flower shop,7,34.36,22.7,sdxl_p07_s7.png
+sdxl,7,action,a woman riding a bicycle past a flower shop,123,35.57,22.7,sdxl_p07_s123.png
+sd15,8,spatial relation,a red cube on top of a blue sphere,42,33.43,3.3,sd15_p08_s42.png
+sd15,8,spatial relation,a red cube on top of a blue sphere,7,31.93,3.3,sd15_p08_s7.png
+sd15,8,spatial relation,a red cube on top of a blue sphere,123,35.61,3.3,sd15_p08_s123.png
+sdxl,8,spatial relation,a red cube on top of a blue sphere,42,36.15,22.7,sdxl_p08_s42.png
+sdxl,8,spatial relation,a red cube on top of a blue sphere,7,31.58,22.7,sdxl_p08_s7.png
+sdxl,8,spatial relation,a red cube on top of a blue sphere,123,33.97,22.6,sdxl_p08_s123.png
+sd15,9,text in image,a sign that says OPEN on a bakery door,42,36.16,3.3,sd15_p09_s42.png
+sd15,9,text in image,a sign that says OPEN on a bakery door,7,31.29,3.3,sd15_p09_s7.png
+sd15,9,text in image,a sign that says OPEN on a bakery door,123,28.12,3.3,sd15_p09_s123.png
+sdxl,9,text in image,a sign that says OPEN on a bakery door,42,30.87,22.7,sdxl_p09_s42.png
+sdxl,9,text in image,a sign that says OPEN on a bakery door,7,31.87,22.8,sdxl_p09_s7.png
+sdxl,9,text in image,a sign that says OPEN on a bakery door,123,32.49,22.7,sdxl_p09_s123.png
+sd15,10,unusual combination,an astronaut riding a horse on the moon,42,36.12,3.3,sd15_p10_s42.png
+sd15,10,unusual combination,an astronaut riding a horse on the moon,7,29.18,3.3,sd15_p10_s7.png
+sd15,10,unusual combination,an astronaut riding a horse on the moon,123,29.6,3.3,sd15_p10_s123.png
+sdxl,10,unusual combination,an astronaut riding a horse on the moon,42,37.91,22.7,sdxl_p10_s42.png
+sdxl,10,unusual combination,an astronaut riding a horse on the moon,7,35.88,22.7,sdxl_p10_s7.png
+sdxl,10,unusual combination,an astronaut riding a horse on the moon,123,37.14,22.7,sdxl_p10_s123.png
+sd15,11,viewpoint,"a bowl of ramen with chopsticks, top view",42,31.94,3.3,sd15_p11_s42.png
+sd15,11,viewpoint,"a bowl of ramen with chopsticks, top view",7,31.57,3.3,sd15_p11_s7.png
+sd15,11,viewpoint,"a bowl of ramen with chopsticks, top view",123,31.42,3.3,sd15_p11_s123.png
+sdxl,11,viewpoint,"a bowl of ramen with chopsticks, top view",42,32.31,22.7,sdxl_p11_s42.png
+sdxl,11,viewpoint,"a bowl of ramen with chopsticks, top view",7,31.26,22.7,sdxl_p11_s7.png
+sdxl,11,viewpoint,"a bowl of ramen with chopsticks, top view",123,29.8,22.7,sdxl_p11_s123.png

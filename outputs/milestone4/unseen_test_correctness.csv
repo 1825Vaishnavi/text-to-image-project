@@ -1,0 +1,14 @@
+prompt,category,sd15_correct_of_3,sdxl_correct_of_3,note
+puppy,simple scene,3,3,
+coffee and open book,objects,0,3,SD1.5 never draws the book
+man feeding pigeons,people and action,2,3,SD1.5 seed 42 has no pigeons
+taxi,lighting,3,3,
+three apples on a plate,counting,0,0,both get the count wrong
+cat in a blue hat,attributes,3,3,
+child flying a kite on a beach,action,3,3,
+woman riding a bicycle past a flower shop,action,3,3,
+red cube on top of a blue sphere,spatial relation,0,0,SD1.5 has no sphere; SDXL puts sphere on cube or beside it
+sign that says OPEN on a bakery,text in image,0,3,SDXL spells OPEN but adds extra letters
+astronaut riding a horse on the moon,unusual combination,1,3,SD1.5 seeds 7 and 123 have no horse
+bowl of ramen with chopsticks,viewpoint,3,3,
+TOTAL,,21,30,out of 36
